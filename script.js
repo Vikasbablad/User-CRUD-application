@@ -79,3 +79,43 @@ function updateUser(index) {
 
   editIndex = index;
 }
+
+//debouncing
+
+let timer;
+document.getElementById("search").addEventListener("input", function (e) {
+  clearTimeout(timer);
+
+  timer = setTimeout(() => {
+    let value = e.target.value.toLowerCase();
+    const filter = users.filter((user) =>
+      user.name.toLowerCase().includes(value),
+    );
+
+    displayFilteredUsers(filter);
+  }, 1000);
+});
+
+function displayFilteredUsers(filteredUsers) {
+  let tbody = document.getElementById("tbody");
+
+  tbody.innerHTML = ""; // clear old data
+
+  filteredUsers.forEach((user, index) => {
+    let row = `
+      <tr>
+        <td>${user.name}</td>
+        <td>${user.email}</td>
+        <td>${user.age}</td>
+        <td>${user.phone}</td>
+        <td>${user.address}</td>
+        <td>
+          <button onclick="updateUser(${index})">Edit</button>
+          <button onclick="deleteUser(${index})">Delete</button>
+        </td>
+      </tr>
+    `;
+
+    tbody.innerHTML += row;
+  });
+}
