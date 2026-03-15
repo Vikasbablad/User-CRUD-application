@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h2>CRUD APPLICATION</h2>
+      <form id="formData">
+        <label for="name">Enter your name</label>
+        <input type="text" name="name" id="name" />
+
+        <label for="email">Enter your email</label>
+        <input type="text" name="email" id="email" />
+
+        <label for="age">Enter your age </label>
+        <input type="Number" id="age" name="age" />
+
+        <label for="phone">Enter your phone </label>
+        <input type="Number" id="phone" name="phone" />
+
+        <label for="address">Enter your address </label>
+        <input type="text" id="address" name="address" />
+
+        <button type="submit" id="btn">Submit</button>
+      </form>
+
+      <table border="1">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Age</th>
+            <th>phone</th>
+            <th>address</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
